@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="express-jwt-example logo">
   <title>express-jwt-example logo</title>
-  <rect width="256" height="256" rx="56" fill="#0F766E"/>
+  <rect width="256" height="256" rx="56" fill="#6D28D9"/>
   <g fill="#FFFFFF">
     <rect x="52" y="50" width="144" height="32" rx="16"/>
     <rect x="52" y="102" width="104" height="32" rx="16"/>
