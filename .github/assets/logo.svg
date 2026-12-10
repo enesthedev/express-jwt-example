@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="express-jwt-example logo">
+  <title>express-jwt-example logo</title>
+  <rect width="256" height="256" rx="56" fill="#0F766E"/>
+  <g fill="#FFFFFF">
+    <rect x="52" y="50" width="144" height="32" rx="16"/>
+    <rect x="52" y="102" width="104" height="32" rx="16"/>
+    <rect x="52" y="154" width="40" height="32" rx="16"/>
+    <path d="M114.7 158.7a16 16 0 0 1 22.6 0L148 169.4l35.7-35.7a16 16 0 0 1 22.6 22.6l-47 47a16 16 0 0 1-22.6 0l-22-22a16 16 0 0 1 0-22.6z"/>
+  </g>
+</svg>
