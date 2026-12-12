@@ -1,26 +1,74 @@
-<p align="right"><a href="https://github.com/enesthedev/express-jwt-example/blob/master/README_TR.md" title="Bu sayfayı Türkçe olarak görüntüle" target="_blank"><img height="20" src="https://github.com/enesthedev/art/blob/master/see-at-turkish.ico"/></a></p>
+<p align="right"><a href="README_TR.md" title="Bu sayfayı Türkçe olarak görüntüle"><img height="20" src="https://raw.githubusercontent.com/enesthedev/art/master/see-at-turkish.ico" alt="Türkçe"></a></p>
 
-# ExpressJS JWT Example
-JSON Web Token (JWT) usage in ExpressJS server.
+<p align="center">
+  <img src=".github/assets/logo.svg" alt="express-jwt-example logo" width="160">
+</p>
 
-### Requirements
+<h1 align="center">express-jwt-example</h1>
 
-- Node 16.x
+<p align="center">
+  JSON Web Token (JWT) signing and verification in an Express.js server.
+</p>
 
-### Install Instructions
+<p align="center">
+  <a href="#requirements">Requirements</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#api">API</a> ·
+  <a href="#postman-collection">Postman collection</a>
+</p>
 
-- Clone the package
-- Run `npm install`
-- Copy .env.example as .env
-- Set JWT_SECRET variable as string inside in .env file
-- Run `npm run dev` to see results
+A small example app with two endpoints: one creates a JWT, the other verifies it. Tokens are signed with HS256 using [jose](https://github.com/panva/jose) and a secret from `.env`, and expire after two hours. The whole server is in `index.js`.
 
-### High Level Arthitecture
-You can find out the high level arthitecture of this project at below image.
-![](https://user-images.githubusercontent.com/16338242/198821076-644d2ba5-f0cc-4b4e-ba00-234a1875a64e.png)
+## Requirements
 
-### Usage Instructions
-You can find out the example usage from Postman at below code section.
+| Tool | Version |
+|---|---|
+| Node.js | 16.x |
+| npm | comes with Node.js |
+
+## Getting started
+
+1. Clone the repository and install dependencies:
+
+   ```bash
+   git clone https://github.com/enesthedev/express-jwt-example.git
+   cd express-jwt-example
+   npm install
+   ```
+
+2. Copy `.env.example` to `.env` and set `JWT_SECRET` to any string:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Start the server on port 3000:
+
+   ```bash
+   npm run dev
+   ```
+
+## Architecture
+
+The high-level architecture of the project:
+
+![High-level architecture](https://user-images.githubusercontent.com/16338242/198821076-644d2ba5-f0cc-4b4e-ba00-234a1875a64e.png)
+
+## API
+
+Both endpoints accept `multipart/form-data` or JSON bodies.
+
+| Method | Path | Body | Description |
+|---|---|---|---|
+| `POST` | `/token` | `issuer`, `audience`, `data` (JSON string with the token claims) | Returns `{ status, message, token }` with a new JWT |
+| `POST` | `/verify` | `issuer`, `audience` | Verifies the token from the `Authorization: Bearer <token>` header against the given issuer and audience, and returns `{ status, message, payload, protectedHeader }` |
+
+A request without `issuer` or `audience` gets `422 Validation error`. An invalid or expired token gets `422 Token is invalid`. A `data` value that is not a JSON object gets `422`, and a `/verify` request without a `Bearer` token gets `401 Missing Bearer token`. XHR (browser AJAX) requests are rejected with `405`.
+
+## Postman collection
+
+Import this collection into Postman to try both requests.
 
 ```json
 {

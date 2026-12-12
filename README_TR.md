@@ -1,22 +1,74 @@
-<p align="right"><a href="https://github.com/enesthedev/express-jwt-example/blob/master/README_TR.md" title="Bu sayfayı Türkçe olarak görüntüle" target="_blank"><img height="20" src="https://github.com/enesthedev/art/blob/master/see-at-turkish.ico"/></a></p>
+<p align="right"><a href="README.md" title="View this page in English">English</a></p>
 
-# ExpressJS JWT Örneği
-JSON Web Token kullanımını örnek olarak gösterdiğim ExpressJS aplikasyonu.
+<p align="center">
+  <img src=".github/assets/logo.svg" alt="express-jwt-example logosu" width="160">
+</p>
 
-### Gereklilikler
+<h1 align="center">express-jwt-example</h1>
 
-- Node 16.x
+<p align="center">
+  Express.js sunucusunda JSON Web Token (JWT) oluşturma ve doğrulama örneği.
+</p>
 
-### Kurulum Yönergeleri
+<p align="center">
+  <a href="#gereksinimler">Gereksinimler</a> ·
+  <a href="#kurulum">Kurulum</a> ·
+  <a href="#mimari">Mimari</a> ·
+  <a href="#api">API</a> ·
+  <a href="#postman-koleksiyonu">Postman koleksiyonu</a>
+</p>
 
-- Paketi bilgisayarınıza indirin (git clone)
-- `npm install` komutunu çalıştırın
-- .env.example dosyasını .env olarak dizine kopyalayın
-- .env dosyası içerisindeki JWT_SECRET değişkenini herhangi bir string olarak belirleyin
-- `npm run dev` komutu ile uygulamayı başlatın
+İki uç noktası olan küçük bir örnek uygulama: biri JWT oluşturur, diğeri doğrular. Token'lar [jose](https://github.com/panva/jose) ile, `.env` dosyasındaki gizli anahtar kullanılarak HS256 algoritmasıyla imzalanır ve iki saat sonra geçersiz olur. Sunucunun tamamı `index.js` dosyasındadır.
 
-### Kullanım Yönergeleri
-Postman ile oluşturulmuş bir koleksiyonun JSON çıktısını alt tarafta bulabilirsiniz. İstekler ve adresler alt taraftaki JSON içerisinde bulunmaktadır.
+## Gereksinimler
+
+| Araç | Sürüm |
+|---|---|
+| Node.js | 16.x |
+| npm | Node.js ile birlikte gelir |
+
+## Kurulum
+
+1. Depoyu klonlayın ve bağımlılıkları yükleyin:
+
+   ```bash
+   git clone https://github.com/enesthedev/express-jwt-example.git
+   cd express-jwt-example
+   npm install
+   ```
+
+2. `.env.example` dosyasını `.env` olarak kopyalayın ve `JWT_SECRET` değişkenine herhangi bir metin verin:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+3. Sunucuyu 3000 portunda başlatın:
+
+   ```bash
+   npm run dev
+   ```
+
+## Mimari
+
+Projenin genel mimarisi:
+
+![Genel mimari](https://user-images.githubusercontent.com/16338242/198821076-644d2ba5-f0cc-4b4e-ba00-234a1875a64e.png)
+
+## API
+
+İki uç nokta da `multipart/form-data` veya JSON gövde kabul eder.
+
+| Metot | Yol | Gövde | Açıklama |
+|---|---|---|---|
+| `POST` | `/token` | `issuer`, `audience`, `data` (token içeriğini taşıyan JSON metni) | Yeni JWT ile birlikte `{ status, message, token }` döner |
+| `POST` | `/verify` | `issuer`, `audience` | `Authorization: Bearer <token>` başlığındaki token'ı verilen issuer ve audience değerlerine göre doğrular ve `{ status, message, payload, protectedHeader }` döner |
+
+`issuer` veya `audience` eksik olan istekler `422 Validation error` alır. Geçersiz ya da süresi dolmuş token `422 Token is invalid` döner. JSON nesnesi olmayan bir `data` değeri `422`, `Bearer` token içermeyen bir `/verify` isteği `401 Missing Bearer token` alır. XHR (tarayıcı AJAX) istekleri `405` ile reddedilir.
+
+## Postman koleksiyonu
+
+İki isteği denemek için bu koleksiyonu Postman'e içe aktarın.
 
 ```json
 {
