@@ -12,7 +12,7 @@ const upload = multer();
 // eslint-disable-next-line new-cap
 const router = express.Router();
 
-router.use((req, res, next) => { // only allowed to xhr requests
+router.use((req, res, next) => { // reject XHR (browser AJAX) requests
   if (req.xhr) {
     return res.status(405)
         .json({status: 405, message: 'XHR Not found'});
@@ -32,7 +32,18 @@ router.post('/token', async (req, res) => { // create's new JWT
     return res.status(422)
         .json({status: 422, message: 'Validation error'});
   }
-  const jwt = await new jose.SignJWT(JSON.parse(body.data))
+  let claims;
+  try {
+    claims = JSON.parse(body.data);
+  } catch (e) {
+    return res.status(422)
+        .json({status: 422, message: 'data must be a JSON object'});
+  }
+  if (claims === null || typeof claims !== 'object' || Array.isArray(claims)) {
+    return res.status(422)
+        .json({status: 422, message: 'data must be a JSON object'});
+  }
+  const jwt = await new jose.SignJWT(claims)
       .setProtectedHeader({alg: 'HS256'})
       .setIssuedAt()
       .setIssuer(body.issuer)
@@ -48,15 +59,19 @@ router.post('/verify', async (req, res) => { // verify's the JWT token
     return res.status(422)
         .json({status: 422, message: 'Validation error'});
   }
-  const token = req.header('Authorization').replace('Bearer ', ''); // get token
+  const authorization = req.header('Authorization') || '';
+  if (!authorization.startsWith('Bearer ')) {
+    return res.status(401)
+        .json({status: 401, message: 'Missing Bearer token'});
+  }
+  const token = authorization.slice('Bearer '.length); // get token
   try {
     const {payload, protectedHeader} = await jose.jwtVerify(token, secretKey,
         { // set token issuer and audience
           issuer: body.issuer,
           audience: body.audience,
         }); // explode the token
-    console.log(payload); // see token data
-    console.log(protectedHeader); // see token algorithm
+    return res.json({status: 200, message: '', payload, protectedHeader});
   } catch (e) {
     console.error(e); // log the error
     return res.status(422).json({status: 422, message: 'Token is invalid'});

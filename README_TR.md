@@ -62,9 +62,9 @@ Projenin genel mimarisi:
 | Metot | Yol | Gövde | Açıklama |
 |---|---|---|---|
 | `POST` | `/token` | `issuer`, `audience`, `data` (token içeriğini taşıyan JSON metni) | Yeni JWT ile birlikte `{ status, message, token }` döner |
-| `POST` | `/verify` | `issuer`, `audience` | `Authorization: Bearer <token>` başlığındaki token'ı verilen issuer ve audience değerlerine göre doğrular |
+| `POST` | `/verify` | `issuer`, `audience` | `Authorization: Bearer <token>` başlığındaki token'ı verilen issuer ve audience değerlerine göre doğrular ve `{ status, message, payload, protectedHeader }` döner |
 
-`issuer` veya `audience` eksik olan istekler `422 Validation error` alır. Geçersiz ya da süresi dolmuş token `422 Token is invalid` döner.
+`issuer` veya `audience` eksik olan istekler `422 Validation error` alır. Geçersiz ya da süresi dolmuş token `422 Token is invalid` döner. JSON nesnesi olmayan bir `data` değeri `422`, `Bearer` token içermeyen bir `/verify` isteği `401 Missing Bearer token` alır. XHR (tarayıcı AJAX) istekleri `405` ile reddedilir.
 
 ## Postman koleksiyonu
 

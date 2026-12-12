@@ -62,9 +62,9 @@ Both endpoints accept `multipart/form-data` or JSON bodies.
 | Method | Path | Body | Description |
 |---|---|---|---|
 | `POST` | `/token` | `issuer`, `audience`, `data` (JSON string with the token claims) | Returns `{ status, message, token }` with a new JWT |
-| `POST` | `/verify` | `issuer`, `audience` | Verifies the token from the `Authorization: Bearer <token>` header against the given issuer and audience |
+| `POST` | `/verify` | `issuer`, `audience` | Verifies the token from the `Authorization: Bearer <token>` header against the given issuer and audience, and returns `{ status, message, payload, protectedHeader }` |
 
-A request without `issuer` or `audience` gets `422 Validation error`. An invalid or expired token gets `422 Token is invalid`.
+A request without `issuer` or `audience` gets `422 Validation error`. An invalid or expired token gets `422 Token is invalid`. A `data` value that is not a JSON object gets `422`, and a `/verify` request without a `Bearer` token gets `401 Missing Bearer token`. XHR (browser AJAX) requests are rejected with `405`.
 
 ## Postman collection
 
